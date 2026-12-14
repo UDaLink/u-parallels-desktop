@@ -1,6 +1,6 @@
 # 0013 Windows 客人在 Virtualization.framework 上的可行性
 
-- 状态：提议，等待维护者决定
+- 状态：已接受 A（Windows 改用 QEMU + Hypervisor.framework）
 - 日期：2026-12-14
 - 相关决策：Q1（后端）、Q2（验收线）、Q6（安装方式）、Q17（音频）
 
@@ -46,6 +46,11 @@ M1 要在 stock Virtualization.framework（VZ）上把原版 Windows 11 ARM64 IS
 
 选 A：Windows 是产品的主场景，必须走能完整安装、能长期维护的路径；VZ 的单后端约束让位于可用性。若维护者更看重"零外部依赖 + 原生 VZ"，则只能选 B，并接受私有 API 与脚本化安装的限制。
 
+## 决定
+
+2026-12-14，维护者选择 A。Windows 引擎改为 QEMU + Hypervisor.framework；VZ 后端保留在树内，但不再承担 Windows 客人。落地细节、UEFI 启动项、显卡与输入链路见 [0014](0014-windows-engine-qemu-hvf.md)。
+
 ## 后果
 
-在决定前，仓库不引入 QEMU 代码，也不把私有 PMU 调用当作正式实现；M1 验收中的"启动到 Windows 安装界面"保持未完成。
+- 仓库引入 QEMU、EDK2 固件与 virtio-win 驱动作为构建/运行依赖，ADR-0009 的"宿主零运行时第三方依赖"需要按新引擎修订。
+- 私有 PMU API 与脚本化 WinPE 安装不进入正式实现。

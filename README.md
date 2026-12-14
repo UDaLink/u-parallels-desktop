@@ -1,8 +1,8 @@
 # U Parallels Desktop
 
-在 Apple Silicon Mac 上运行 Windows 11 ARM64 的原生虚拟机应用。基于 Apple Virtualization.framework，目标是把"性能、稳定性、交互体验"做到个人每天愿意用的程度。
+在 Apple Silicon Mac 上运行 Windows 11 ARM64 的虚拟机应用。Windows 走 QEMU + Hypervisor.framework，目标是把"性能、稳定性、交互体验"做到个人每天愿意用的程度。
 
-> 状态：**M0（仓库骨架）**。当前可以构建出空库窗口与 `upd` 命令行；虚拟机的创建、安装与运行从 M1 开始。
+> 状态：**M1（Windows 可运行）**。可以创建虚拟机、自动安装 Windows 11 ARM64、启动到桌面，并在应用内使用键盘和鼠标。共享目录、剪贴板、U Tools 与性能验收在后续里程碑。
 
 ## 计划中的 v1 能力
 
