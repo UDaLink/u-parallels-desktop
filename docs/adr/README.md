@@ -21,6 +21,6 @@
 | [0015](0015-guest-tools-split.md) | U Tools 拆成 Service 与 Agent | 已接受 |
 | [0016](0016-shared-drive-winfsp.md) | `U:` 共享盘用 WinFsp | 已接受 |
 | [0017](0017-tcp-channel-and-netkvm.md) | 宿客通道改用 TCP，客人补 netkvm | 已接受 |
-| [0018](0018-drive-in-agent-and-tcp-agent-link.md) | `U:` 由 Agent 挂载；Service↔Agent 回环 TCP | 已接受（待追认） |
+| [0018](0018-drive-in-agent-and-tcp-agent-link.md) | `U:` 由 Agent 挂载；Service↔Agent 回环 TCP | 已接受 |
 
 新增 ADR 时复制现有文件的四段结构，编号递增，并把本表补一行。
