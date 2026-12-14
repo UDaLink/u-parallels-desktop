@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: 宿主（macOS 26 arm64）
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 工具链
+        run: |
+          swift --version
+          xcodebuild -version
+
+      - name: 版本一致性
+        run: scripts/check-version.sh
+
+      - name: 构建
+        run: swift build
+
+      - name: 单元测试
+        run: swift test
+
+      - name: 格式检查
+        run: make lint
+
+      - name: 应用构建（不签名）
+        run: |
+          xcodebuild -project Apps/UParallelsDesktop/UParallelsDesktop.xcodeproj \
+            -scheme UParallelsDesktop \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  guest:
+    name: 客人组件（.NET 10）
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: 构建 U Tools
+        run: |
+          dotnet build Guest/UTools/UTools.Agent/UTools.Agent.csproj \
+            -p:EnableWindowsTargeting=true \
+            -warnaserror
+
+  docs:
+    name: 文档链接
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查相对链接
+        run: python3 scripts/check-docs.py

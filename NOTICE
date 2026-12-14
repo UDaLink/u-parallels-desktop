@@ -1,0 +1,24 @@
+U Parallels Desktop
+Copyright 2026 UDaLink
+
+This product is licensed under the Apache License, Version 2.0. See LICENSE.
+
+U Parallels Desktop is not affiliated with Parallels International GmbH.
+"Parallels" is used only to describe the product category.
+
+Third-party components distributed separately with U Tools (Windows guest
+components), not linked into the host application:
+
+- virtio-win drivers — Copyright Red Hat, Inc. and contributors.
+  BSD-3-Clause and GPL-2.0, per driver; see the LICENSE files inside each
+  driver directory of the virtio-win distribution.
+- WinFsp — Copyright Bill Zissimopoulos. GPL-3.0 with a FLOSS exception.
+  https://github.com/winfsp/winfsp
+- .NET runtime — Copyright .NET Foundation and contributors. MIT License.
+  https://github.com/dotnet/runtime
+
+Apple frameworks (Virtualization, SwiftUI, AppKit, Foundation) are used under
+the terms of the macOS SDK license agreement.
+
+Windows 11 installation media and licenses are supplied by the user. This
+project does not distribute Microsoft software.

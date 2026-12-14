@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+._*
+
+# Build products
+build/
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.dSYM
+
+# SwiftPM
+.swiftpm/
+
+# Guest build output
+Guest/**/bin/
+Guest/**/obj/
+Guest/**/.vs/
+
+# Virtual machines and installation media — never commit these
+*.upvm/
+*.iso
+*.asif
+*.img
+*.qcow2
+*.vmdk
+
+# Logs and coverage
+*.log
+*.profraw
+coverage/
+
+# Local overrides and secrets
+*.local.xcconfig
+.env

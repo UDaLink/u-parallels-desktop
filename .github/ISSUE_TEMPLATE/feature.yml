@@ -1,0 +1,29 @@
+name: 功能建议
+description: 提出新的能力或改进
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 描述使用场景，不要只写“希望支持 X”
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你的方案
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 是否属于 v1 范围
+      options:
+        - 不确定
+        - 属于 v1（日常可用）
+        - 应放到 v1.1 或 v2

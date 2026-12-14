@@ -1,0 +1,429 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		004F65B163397C97F367D9BC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09D47D2D2FC48E8577E3B6A7 /* LibraryView.swift */; };
+		2ACF9D67167F599CBFE4171E /* UPCore in Frameworks */ = {isa = PBXBuildFile; productRef = 19D7F3502F4F98A2F1E50BC8 /* UPCore */; };
+		3652F5CA1C10C94CA345404F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4AEB91F9B6120CF406F933E6 /* Assets.xcassets */; };
+		6AFAFF5335242E75D5BA27F2 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81CE7736E877389B4C2AF94 /* AppModel.swift */; };
+		885B5C66273B200B37D8940F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B99BE4B78B3E54E071ADA88 /* SettingsView.swift */; };
+		CE54A494344F482FCBE70157 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487BBBE6991B487639CAD497 /* MenuBarView.swift */; };
+		EC0466FC7C7F7E4FA1A572F5 /* UParallelsDesktopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6118534CC92F7A2FBB48C70F /* UParallelsDesktopApp.swift */; };
+		F34B4C3FA8296EE9AE185DCF /* UPUI in Frameworks */ = {isa = PBXBuildFile; productRef = 620F695E759E2DD75865039D /* UPUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		09D47D2D2FC48E8577E3B6A7 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		3B99BE4B78B3E54E071ADA88 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		487BBBE6991B487639CAD497 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		4AEB91F9B6120CF406F933E6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6118534CC92F7A2FBB48C70F /* UParallelsDesktopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UParallelsDesktopApp.swift; sourceTree = "<group>"; };
+		757DC13280C70CE05079D8FE /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		97D1AFBDD026EDEC6A885058 /* UParallelsDesktop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UParallelsDesktop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CF6FB0574BDDE362161BDE5A /* u-parallels-desktop */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "u-parallels-desktop"; path = ../..; sourceTree = SOURCE_ROOT; };
+		E81CE7736E877389B4C2AF94 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5145525647858D2E45F0A46A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2ACF9D67167F599CBFE4171E /* UPCore in Frameworks */,
+				F34B4C3FA8296EE9AE185DCF /* UPUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E95B1FC0ED59A297E9F1F82 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				09D47D2D2FC48E8577E3B6A7 /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		0F941F75F718831B30CC4F95 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				97D1AFBDD026EDEC6A885058 /* UParallelsDesktop.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		140A9FC9D1DFC4DCE6F68BE7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4AEB91F9B6120CF406F933E6 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		31CBF056B1CB098B8C8CC321 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				7A540CD2A4553BEF8E29D365 /* App */,
+				0E95B1FC0ED59A297E9F1F82 /* Library */,
+				ABFAC4FD7A3BBFAD273B248C /* MenuBar */,
+				470D1425D2BA304E85C4DB8C /* Settings */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		470D1425D2BA304E85C4DB8C /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				3B99BE4B78B3E54E071ADA88 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		63AD6A6B1321288B9194BA02 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				CF6FB0574BDDE362161BDE5A /* u-parallels-desktop */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		7A540CD2A4553BEF8E29D365 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E81CE7736E877389B4C2AF94 /* AppModel.swift */,
+				6118534CC92F7A2FBB48C70F /* UParallelsDesktopApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		ABFAC4FD7A3BBFAD273B248C /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				487BBBE6991B487639CAD497 /* MenuBarView.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		BB72531DAB6BA585B5A8604E = {
+			isa = PBXGroup;
+			children = (
+				BC69DFE244CB41ABA2129513 /* Config */,
+				63AD6A6B1321288B9194BA02 /* Packages */,
+				140A9FC9D1DFC4DCE6F68BE7 /* Resources */,
+				31CBF056B1CB098B8C8CC321 /* Sources */,
+				0F941F75F718831B30CC4F95 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BC69DFE244CB41ABA2129513 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				757DC13280C70CE05079D8FE /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9103B7DACE897A79F6E19979 /* UParallelsDesktop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88E4256BB7D5287BCE718794 /* Build configuration list for PBXNativeTarget "UParallelsDesktop" */;
+			buildPhases = (
+				D48DE3157795895F3AAC50C9 /* Sources */,
+				02F873DA8458531BBD439A25 /* Resources */,
+				5145525647858D2E45F0A46A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = UParallelsDesktop;
+			packageProductDependencies = (
+				19D7F3502F4F98A2F1E50BC8 /* UPCore */,
+				620F695E759E2DD75865039D /* UPUI */,
+			);
+			productName = UParallelsDesktop;
+			productReference = 97D1AFBDD026EDEC6A885058 /* UParallelsDesktop.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		07E6E7F617C03F66FC33651E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9103B7DACE897A79F6E19979 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 7CCBFA3CB90EA082285EC638 /* Build configuration list for PBXProject "UParallelsDesktop" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BB72531DAB6BA585B5A8604E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2FED03F317DF414691301CE6 /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0F941F75F718831B30CC4F95 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9103B7DACE897A79F6E19979 /* UParallelsDesktop */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		02F873DA8458531BBD439A25 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3652F5CA1C10C94CA345404F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D48DE3157795895F3AAC50C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6AFAFF5335242E75D5BA27F2 /* AppModel.swift in Sources */,
+				004F65B163397C97F367D9BC /* LibraryView.swift in Sources */,
+				CE54A494344F482FCBE70157 /* MenuBarView.swift in Sources */,
+				885B5C66273B200B37D8940F /* SettingsView.swift in Sources */,
+				EC0466FC7C7F7E4FA1A572F5 /* UParallelsDesktopApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1F888CAF3851C44E21C61505 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 757DC13280C70CE05079D8FE /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/UParallelsDesktop.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.udalink.uparallels;
+				PRODUCT_NAME = "U Parallels Desktop";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		6435FC255E44A2CB2E241561 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 757DC13280C70CE05079D8FE /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/UParallelsDesktop.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.udalink.uparallels;
+				PRODUCT_NAME = "U Parallels Desktop";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		7EA74AE1F6DD971295659AEC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C899A40C13A351CE11AFED77 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7CCBFA3CB90EA082285EC638 /* Build configuration list for PBXProject "UParallelsDesktop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7EA74AE1F6DD971295659AEC /* Debug */,
+				C899A40C13A351CE11AFED77 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		88E4256BB7D5287BCE718794 /* Build configuration list for PBXNativeTarget "UParallelsDesktop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F888CAF3851C44E21C61505 /* Debug */,
+				6435FC255E44A2CB2E241561 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2FED03F317DF414691301CE6 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		19D7F3502F4F98A2F1E50BC8 /* UPCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UPCore;
+		};
+		620F695E759E2DD75865039D /* UPUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UPUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 07E6E7F617C03F66FC33651E /* Project object */;
+}

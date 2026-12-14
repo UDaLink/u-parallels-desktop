@@ -1,0 +1,43 @@
+name: Bug 报告
+description: 报告可复现的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全漏洞请不要在这里提交，按 SECURITY.md 私下报告。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 运行 `upd --version` 或查看“关于”窗口
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: 宿主环境
+      description: 机型、芯片、内存、macOS 版本
+      placeholder: MacBook Air M5 / 24 GB / macOS 27.0.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动应用到出现问题的最小步骤
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 有日志时请附上 `logs/` 中对应片段，注意先删除个人信息
+    validations:
+      required: true

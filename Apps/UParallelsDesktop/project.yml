@@ -1,0 +1,49 @@
+name: UParallelsDesktop
+options:
+  bundleIdPrefix: com.udalink
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  UParallelsDesktopPackage:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: NO
+    SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  UParallelsDesktop:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.udalink.uparallels
+        PRODUCT_NAME: U Parallels Desktop
+        INFOPLIST_FILE: Config/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Config/UParallelsDesktop.entitlements
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: UParallelsDesktopPackage
+        product: UPCore
+      - package: UParallelsDesktopPackage
+        product: UPUI
+schemes:
+  UParallelsDesktop:
+    build:
+      targets:
+        UParallelsDesktop: all
+    run:
+      config: Debug
+    archive:
+      config: Release

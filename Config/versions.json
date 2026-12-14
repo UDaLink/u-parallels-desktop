@@ -1,0 +1,12 @@
+{
+  "$comment": "外部组件版本在此钉死；未钉死的版本不允许进入安装包。",
+  "host": {
+    "macOS": "26.0",
+    "swift": "6.4"
+  },
+  "guest": {
+    "dotnet": "10.0",
+    "virtioWin": null,
+    "winFsp": null
+  }
+}

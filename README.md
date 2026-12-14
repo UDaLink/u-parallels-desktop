@@ -1,0 +1,76 @@
+# U Parallels Desktop
+
+在 Apple Silicon Mac 上运行 Windows 11 ARM64 的原生虚拟机应用。基于 Apple Virtualization.framework，目标是把"性能、稳定性、交互体验"做到个人每天愿意用的程度。
+
+> 状态：**M0（仓库骨架）**。当前可以构建出空库窗口与 `upd` 命令行；虚拟机的创建、安装与运行从 M1 开始。
+
+## 计划中的 v1 能力
+
+- 用原版 Windows 11 ARM64 ISO 安装，自动应答文件完成分区、驱动加载与检查绕过
+- virtio 磁盘 / 网络 / 显示 / 声音，接近原生的 CPU 与 I/O 性能
+- 共享文件夹、双向剪贴板（文本与文件）、分辨率随窗口自适应
+- 暂停与恢复、ISO 挂载与弹出、虚拟机库管理（重命名、克隆、删除）
+- 菜单栏常驻控制，`upd` 命令行创建与启停
+- NAT 联网与主机端口映射
+
+快照、无人值守之外的系统定制、USB 直通、桥接网络不在 v1 范围，见 [路线图](docs/roadmap.md)。
+
+## 系统要求
+
+- Apple Silicon（M1 及以上），macOS 26 或更高
+- 构建：Xcode 27、Swift 6.4、[XcodeGen](https://github.com/yonaskolb/XcodeGen)（仅重新生成工程时需要）
+- 客人系统：Windows 11 ARM64 安装镜像（自备许可证）
+- 可选：.NET 10 SDK（构建 U Tools 时需要）
+
+## 快速开始
+
+```bash
+make project     # 由 project.yml 生成 Xcode 工程（首次或改动工程配置后）
+make app         # 构建 build/app/U Parallels Desktop.app（ad-hoc 签名）
+make cli         # 构建 build/bin/upd
+make test        # 单元测试
+make ci          # 构建 + 测试 + 格式检查 + 应用构建
+```
+
+启动应用：
+
+```bash
+open "build/app/U Parallels Desktop.app"
+build/bin/upd --version
+build/bin/upd list
+```
+
+更完整的构建、签名与排错说明见 [docs/build.md](docs/build.md)。
+
+## 仓库结构
+
+```
+Apps/UParallelsDesktop/   SwiftUI 应用外壳与工程配置
+Sources/UPCore/           引擎：配置、包、状态机、VZ 后端、代理客户端
+Sources/UPUI/             可复用界面组件
+Sources/upd/              命令行
+Guest/UTools/             Windows 客户机代理与安装器（C#）
+Tests/UPCoreTests/        单元测试
+docs/                     架构、验收、限制、构建、路线图与 ADR
+scripts/                  构建与校验脚本
+```
+
+## 文档
+
+- [架构](docs/architecture.md)
+- [验收标准](docs/acceptance.md)
+- [已知限制](docs/limitations.md)
+- [构建与签名](docs/build.md)
+- [路线图](docs/roadmap.md)
+- [参考资料](docs/references.md)
+- [架构决策记录](docs/adr/)
+
+## 参与
+
+提交规范、代码风格与 PR 检查项见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+## 许可证
+
+[Apache-2.0](LICENSE)。随 U Tools 分发的第三方组件（virtio-win、WinFsp、.NET 运行时）许可见 [NOTICE](NOTICE)。
+
+U Parallels Desktop 与 Parallels International GmbH 无关，"Parallels" 仅用于描述产品定位。
