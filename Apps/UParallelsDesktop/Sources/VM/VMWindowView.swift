@@ -140,6 +140,12 @@ struct VMWindowView: View {
                 Text(session.configuration.name)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                channelIndicator(
+                    active: session.toolsStatus.connected,
+                    title: session.toolsStatus.connected
+                        ? "U Tools \(session.toolsStatus.version ?? "")" : "U Tools 未连接"
+                )
+                channelIndicator(active: session.sharedFolderReady, title: "U:")
             }
             Spacer()
             Text("\(UPCore.productName) \(UPCore.version)")
@@ -148,6 +154,17 @@ struct VMWindowView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
+    }
+
+    private func channelIndicator(active: Bool, title: String) -> some View {
+        HStack(spacing: 4) {
+            Circle()
+                .fill(active ? Color.green : Color.secondary.opacity(0.4))
+                .frame(width: 6, height: 6)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(active ? Color.secondary : Color.secondary.opacity(0.6))
+        }
     }
 
     private func loadSession() async {

@@ -149,6 +149,13 @@ enum AnswerTemplate {
                         <LogonCount>1</LogonCount>
                         <Username>{{USER_NAME}}</Username>
                     </AutoLogon>
+                    <FirstLogonCommands>
+                        <SynchronousCommand wcm:action="add">
+                            <Order>1</Order>
+                            <Description>Install U Tools</Description>
+                            <CommandLine>cmd /c for %i in (D E F G H I) do @if exist %i:\\utools\\uinstall.cmd call %i:\\utools\\uinstall.cmd</CommandLine>
+                        </SynchronousCommand>
+                    </FirstLogonCommands>
                 </component>
             </settings>
         </unattend>

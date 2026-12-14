@@ -19,6 +19,28 @@ public struct ComponentStore: Sendable {
         rootURL.appendingPathComponent(Self.virtioWinFileName)
     }
 
+    /// Directory that holds `app/`, `winfsp.msi` and the installer scripts.
+    /// Produced by `scripts/build-tools-payload.sh`.
+    public var toolsPayloadURL: URL {
+        rootURL.appendingPathComponent("utools-payload", isDirectory: true)
+    }
+
+    /// Returns the first existing U Tools payload, in the same order as the
+    /// virtio-win lookup: override, Application Support, local build cache.
+    public func existingToolsPayload() -> URL? {
+        var candidates: [URL] = []
+        if let override = ProcessInfo.processInfo.environment["UP_TOOLS_PAYLOAD"], !override.isEmpty {
+            candidates.append(URL(fileURLWithPath: override))
+        }
+        candidates.append(toolsPayloadURL)
+        candidates.append(
+            URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+                .appendingPathComponent("build/utools-payload")
+        )
+
+        return candidates.first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
     /// Returns the first existing virtio-win ISO. Order: explicit environment
     /// override, application support, then the local build cache used in
     /// development.

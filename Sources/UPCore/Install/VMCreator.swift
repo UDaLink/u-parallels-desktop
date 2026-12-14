@@ -57,7 +57,23 @@ public struct VMCreator {
         }
         let qemu = try QEMUEnvironment.detect()
 
-        let existingFolders = request.sharedFolders.filter { folder in
+        var folders = request.sharedFolders
+        if folders.isEmpty {
+            let defaultFolder = AppPaths.defaultSharedFolderURL
+            try? FileManager.default.createDirectory(
+                at: defaultFolder,
+                withIntermediateDirectories: true
+            )
+            folders = [
+                VMConfiguration.SharedFolder(
+                    path: defaultFolder.path,
+                    readOnly: false,
+                    tag: "share1"
+                )
+            ]
+        }
+
+        let existingFolders = folders.filter { folder in
             let exists = FileManager.default.fileExists(atPath: folder.path)
             if !exists {
                 Log.core.warning("共享目录不存在，创建时跳过：\(folder.path, privacy: .public)")
@@ -97,9 +113,12 @@ public struct VMCreator {
             }.value
 
             progress("生成安装应答文件与驱动光盘…")
+            let virtioWinISO = request.virtioWinISO
+            let toolsPayload = components.existingToolsPayload()
+            let answerISOURL = bundle.answerISOURL
             try await Task.detached(priority: .userInitiated) {
-                try AnswerISOBuilder(virtioWinISO: request.virtioWinISO)
-                    .build(for: configuration, at: bundle.answerISOURL)
+                try AnswerISOBuilder(virtioWinISO: virtioWinISO, toolsPayload: toolsPayload)
+                    .build(for: configuration, at: answerISOURL)
             }.value
 
             progress("完成")

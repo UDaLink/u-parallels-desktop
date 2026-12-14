@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="UTools.Protocol/UTools.Protocol.csproj" />
+  <Project Path="UTools.Volume/UTools.Volume.csproj" />
+  <Project Path="UTools.Service/UTools.Service.csproj" />
   <Project Path="UTools.Agent/UTools.Agent.csproj" />
 </Solution>

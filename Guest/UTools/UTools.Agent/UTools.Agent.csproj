@@ -9,8 +9,13 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>UTools.Agent</AssemblyName>
     <RootNamespace>UTools.Agent</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <NeutralLanguage>zh-Hans</NeutralLanguage>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../UTools.Protocol/UTools.Protocol.csproj" />
+    <ProjectReference Include="../UTools.Volume/UTools.Volume.csproj" />
+  </ItemGroup>
 
 </Project>

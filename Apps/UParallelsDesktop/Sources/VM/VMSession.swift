@@ -19,7 +19,17 @@ final class VMSession {
     private(set) var displayClient: VNCClient?
     private(set) var displayError: String?
 
+    /// U Tools state reported by the guest over the control channel.
+    private(set) var toolsStatus = GuestToolsStatus()
+    /// True once the U: volume is mounted inside the guest.
+    private(set) var sharedFolderReady = false
+
+    private let control = ControlLink()
+    private let sharedFolder: SharedFolderService?
     private var ownsLock = false
+    private var clipboardTimer: Timer?
+    private var lastPasteboardChange = -1
+    private var lastAppliedClipboard: String?
 
     var virtualMachine: VZVirtualMachine? {
         (backend as? VZBackend)?.virtualMachine
@@ -29,10 +39,24 @@ final class VMSession {
         backend as? QEMUBackend
     }
 
+    var sharedFolderPath: String? {
+        configuration.sharedFolders.first?.path
+    }
+
     init(bundle: VMBundle) throws {
         self.bundle = bundle
-        self.configuration = try bundle.loadConfiguration()
+        let configuration = try bundle.loadConfiguration()
+        self.configuration = configuration
         self.backend = QEMUBackend()
+
+        if let folder = configuration.sharedFolders.first {
+            self.sharedFolder = SharedFolderService(
+                rootURL: URL(fileURLWithPath: folder.path),
+                readOnly: folder.readOnly
+            )
+        } else {
+            self.sharedFolder = nil
+        }
     }
 
     /// Brings the external QEMU window to the front while the embedded display
@@ -84,6 +108,8 @@ final class VMSession {
         }
 
         do {
+            // 监听必须先于 QEMU 启动：virtio-serial 端口由客人打开，QEMU 届时拨入。
+            startGuestChannels()
             try await backend.start(configuration: configuration, bundle: bundle, delegate: self)
             await connectDisplay()
         } catch {
@@ -94,6 +120,7 @@ final class VMSession {
 
     func stop(force: Bool = true) async {
         errorMessage = nil
+        stopGuestChannels()
         displayClient?.stop()
         displayClient = nil
         displayError = nil
@@ -123,6 +150,7 @@ final class VMSession {
     /// Called when the VM window closes. M1 does not support headless
     /// continuation, so closing the window stops the guest.
     func shutdown() async {
+        stopGuestChannels()
         displayClient?.stop()
         displayClient = nil
         if state == .stopped {
@@ -130,6 +158,101 @@ final class VMSession {
             return
         }
         await stop(force: true)
+    }
+
+    // MARK: - Guest channels
+
+    private func startGuestChannels() {
+        control.onStatus = { [weak self] status in
+            Task { @MainActor in
+                self?.applyToolsStatus(status)
+            }
+        }
+        control.onClipboard = { [weak self] text in
+            Task { @MainActor in
+                self?.applyClipboardFromGuest(text)
+            }
+        }
+        control.start()
+
+        if let sharedFolder {
+            sharedFolder.onStatus = { [weak self] ready in
+                Task { @MainActor in
+                    self?.sharedFolderReady = ready
+                }
+            }
+            sharedFolder.start()
+        }
+
+        startClipboardWatch()
+    }
+
+    private func stopGuestChannels() {
+        clipboardTimer?.invalidate()
+        clipboardTimer = nil
+        control.stop()
+        sharedFolder?.stop()
+        toolsStatus = GuestToolsStatus()
+        sharedFolderReady = false
+    }
+
+    private func applyToolsStatus(_ status: GuestToolsStatus) {
+        toolsStatus = status
+
+        // The installer stages the virtio-gpu driver but the device itself only
+        // appears on the next boot, so arm the switch as soon as the driver is
+        // staged and leave virtio-gpu to the following start.
+        if status.staged, !FileManager.default.fileExists(atPath: bundle.gpuReadyURL.path) {
+            FileManager.default.createFile(atPath: bundle.gpuReadyURL.path, contents: Data())
+            Log.guest.info("virtio-gpu 驱动已暂存，下次启动切换到 virtio-gpu")
+        }
+
+        guard status.gpu, !FileManager.default.fileExists(atPath: bundle.gpuReadyURL.path) else {
+            return
+        }
+
+        // The virtio-gpu driver is bound, so the next boot can drop ramfb.
+        FileManager.default.createFile(atPath: bundle.gpuReadyURL.path, contents: Data())
+        var updated = configuration
+        updated.guestTools.installed = true
+        updated.guestTools.version = status.version
+        if (try? bundle.save(updated)) != nil {
+            configuration = updated
+        }
+        Log.guest.info("客人已具备 virtio-gpu，下次启动切换到 virtio-gpu")
+    }
+
+    // MARK: - Clipboard
+
+    private func startClipboardWatch() {
+        guard configuration.clipboard.text, clipboardTimer == nil else { return }
+        lastPasteboardChange = NSPasteboard.general.changeCount
+        let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                self?.pollPasteboard()
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        clipboardTimer = timer
+    }
+
+    private func pollPasteboard() {
+        let pasteboard = NSPasteboard.general
+        guard pasteboard.changeCount != lastPasteboardChange else { return }
+        lastPasteboardChange = pasteboard.changeCount
+
+        guard let text = pasteboard.string(forType: .string), !text.isEmpty else { return }
+        guard text != lastAppliedClipboard else { return }
+        control.sendClipboard(text)
+    }
+
+    private func applyClipboardFromGuest(_ text: String) {
+        guard configuration.clipboard.text, !text.isEmpty else { return }
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
+        lastAppliedClipboard = text
+        lastPasteboardChange = pasteboard.changeCount
     }
 
     private func releaseLock() {
@@ -143,6 +266,7 @@ extension VMSession: BackendDelegate {
     func backend(_ backend: any VirtualizationBackend, didChangeState state: VMState) {
         self.state = state
         if state == .stopped {
+            stopGuestChannels()
             displayClient?.stop()
             displayClient = nil
             displayError = nil

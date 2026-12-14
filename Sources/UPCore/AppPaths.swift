@@ -16,6 +16,12 @@ public enum AppPaths {
             .appendingPathComponent("Virtual Machines", isDirectory: true)
     }
 
+    /// Default folder exposed to the guest as drive U:.
+    public static var defaultSharedFolderURL: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("U Parallels Shared", isDirectory: true)
+    }
+
     public static var controlSocketURL: URL {
         applicationSupportURL.appendingPathComponent("control.sock")
     }

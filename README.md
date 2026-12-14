@@ -2,7 +2,7 @@
 
 在 Apple Silicon Mac 上运行 Windows 11 ARM64 的虚拟机应用。Windows 走 QEMU + Hypervisor.framework，目标是把"性能、稳定性、交互体验"做到个人每天愿意用的程度。
 
-> 状态：**M1（Windows 可运行）**。可以创建虚拟机、自动安装 Windows 11 ARM64、启动到桌面，并在应用内使用键盘和鼠标。共享目录、剪贴板、U Tools 与性能验收在后续里程碑。
+> 状态：**M2（日常可用）**。可以创建虚拟机、自动安装 Windows 11 ARM64、启动到桌面；共享目录显示为 `U:` 盘、文本剪贴板双向同步已真机打通，U Tools 随安装介质在首次登录时静默安装。分辨率自适应、声音、暂停恢复与性能验收在后续里程碑。
 
 ## 计划中的 v1 能力
 
@@ -19,6 +19,7 @@
 
 - Apple Silicon（M1 及以上），macOS 26 或更高
 - 构建：Xcode 27、Swift 6.4、[XcodeGen](https://github.com/yonaskolb/XcodeGen)（仅重新生成工程时需要）
+- 运行时：`qemu-system-aarch64` 与 EDK2 aarch64 固件（`brew install qemu`）
 - 客人系统：Windows 11 ARM64 安装镜像（自备许可证）
 - 可选：.NET 10 SDK（构建 U Tools 时需要）
 
@@ -46,10 +47,10 @@ build/bin/upd list
 
 ```
 Apps/UParallelsDesktop/   SwiftUI 应用外壳与工程配置
-Sources/UPCore/           引擎：配置、包、状态机、VZ 后端、代理客户端
+Sources/UPCore/           引擎：配置、包、状态机、QEMU 后端、TCP 通道与共享盘服务
 Sources/UPUI/             可复用界面组件
 Sources/upd/              命令行
-Guest/UTools/             Windows 客户机代理与安装器（C#）
+Guest/UTools/             Windows 端 U Tools（C#）：Service、Agent、协议、WinFsp 卷、安装器
 Tests/UPCoreTests/        单元测试
 docs/                     架构、验收、限制、构建、路线图与 ADR
 scripts/                  构建与校验脚本
@@ -58,6 +59,7 @@ scripts/                  构建与校验脚本
 ## 文档
 
 - [架构](docs/architecture.md)
+- [协议](docs/protocol.md)
 - [验收标准](docs/acceptance.md)
 - [已知限制](docs/limitations.md)
 - [构建与签名](docs/build.md)

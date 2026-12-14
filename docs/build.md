@@ -8,12 +8,13 @@
 | Xcode | 27 | Swift 6.4、macOS SDK |
 | Swift | 6.4 | 命令行构建 |
 | XcodeGen | 2.4+ | 由 `project.yml` 生成工程 |
+| QEMU | 11.x | `qemu-system-aarch64` 与 EDK2 aarch64 固件 |
 | .NET SDK | 10 | 构建 U Tools（可选） |
 
-安装 XcodeGen：
+安装 XcodeGen 与 QEMU：
 
 ```bash
-brew install xcodegen
+brew install xcodegen qemu
 ```
 
 ## 2. 构建宿主
@@ -47,13 +48,13 @@ CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =
 ```
 
-应用必须携带 `com.apple.security.virtualization` 权限，否则创建 `VZVirtualMachine` 时会失败。检查：
+Windows 走 QEMU 子进程，应用本身不再需要 `com.apple.security.virtualization` 权限；Hypervisor.framework 的使用者是 QEMU。检查签名：
 
 ```bash
 codesign -dv --entitlements :- "build/app/U Parallels Desktop.app"
 ```
 
-应看到 `Signature=adhoc` 与 `com.apple.security.virtualization`。
+应看到 `Signature=adhoc`。
 
 要换成 Developer ID（需要付费账号），不要修改受版本控制的文件，创建 `Config/Signing.local.xcconfig` 并在本地覆盖：
 
@@ -64,15 +65,19 @@ CODE_SIGN_IDENTITY = Developer ID Application
 
 该文件已被 `.gitignore` 忽略。
 
-## 4. 客人组件
+## 4. 客人组件与安装介质
+
+U Tools 是四个 .NET 工程：`UTools.Protocol`（帧与消息）、`UTools.Volume`（WinFsp 卷）、`UTools.Service`（SYSTEM 服务）、`UTools.Agent`（每用户托盘与 `U:`）。
 
 ```bash
-dotnet build Guest/UTools/UTools.Agent/UTools.Agent.csproj -p:EnableWindowsTargeting=true
-dotnet publish Guest/UTools/UTools.Agent/UTools.Agent.csproj \
-  -c Release -r win-arm64 --self-contained true -o build/tools/agent
+dotnet build Guest/UTools/UTools.slnx -c Release
+./scripts/build-tools-payload.sh   # 只产 payload 到 build/utools-payload/
+./scripts/build-tools-iso.sh       # 产 build/utools.iso（含 payload、WinFsp、virtio 驱动）
 ```
 
-U Tools 安装镜像的生成在 M2 接入 `make tools`。
+`build-tools-iso.sh` 依赖 `build/components/` 下的 `winfsp.msi`、`virtio-win-*.iso` 与 EDK2 固件；缺失时会提示下载地址，不自动联网抓取。
+
+真机联调时可以用更快的路径：在 `build/utools-payload/app` 里起 `python3 -m http.server 8000`，客人内 `Invoke-WebRequest http://10.0.2.2:8000/<文件> -OutFile ...` 只替换单个程序集。
 
 ## 5. 目录与运行数据
 
@@ -80,7 +85,8 @@ U Tools 安装镜像的生成在 M2 接入 `make tools`。
 |---|---|
 | 虚拟机库 | `~/Virtual Machines/*.upvm` |
 | 应用支持 | `~/Library/Application Support/U Parallels Desktop/` |
-| 控制通道（M4） | `~/Library/Application Support/U Parallels Desktop/control.sock` |
+| 共享目录（默认） | `~/U Parallels Shared` |
+| 控制通道 | 回环 TCP `127.0.0.1:55101`（控制）/`55102`（共享盘） |
 | 构建产物 | `build/`（已忽略） |
 | SwiftPM 缓存 | `.build/`（已忽略） |
 
@@ -108,8 +114,11 @@ U Tools 安装镜像的生成在 M2 接入 `make tools`。
 codesign --verify --deep --strict "build/app/U Parallels Desktop.app"
 ```
 
-**虚拟机启动时报缺少权限**
-检查 `codesign -d --entitlements` 是否包含 `com.apple.security.virtualization`。用 Xcode 直接运行可执行文件（而不是 `.app`）不会带权限，必须通过 `make app` 或 Xcode 的 scheme 运行。
+**虚拟机启动报找不到 QEMU**
+确认 `qemu-system-aarch64` 在 `PATH` 中，或安装到 `/opt/homebrew/bin`。应用会读取 `Config/versions.json` 里记录的最低版本。
+
+**客人里 `U:` 不出现或剪贴板不同步**
+先看客人 `C:\ProgramData\UParallels\utools-service.log` 与 `%LOCALAPPDATA%\UParallels\utools-agent.log`：Agent 负责 `U:` 与剪贴板，Service 只负责安装与代理通道。
 
 **`swift build` 报平台版本不匹配**
 确认 `Package.swift` 的 `platforms` 与 `project.yml` 的 `deploymentTarget` 都是 macOS 26。

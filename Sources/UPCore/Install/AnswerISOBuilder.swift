@@ -5,14 +5,17 @@ import Foundation
 /// Builds the small secondary ISO that Windows Setup reads automatically:
 /// `autounattend.xml` plus the virtio storage drivers needed to see the disk.
 public struct AnswerISOBuilder: Sendable {
-    /// Driver families copied into the answer ISO. Only storage drivers are
-    /// required during Setup; the rest ship with U Tools in M2.
-    static let driverFamilies = ["viostor", "vioscsi"]
+    /// Driver families copied into the answer ISO. The storage drivers are
+    /// required during Setup; `viogpudo` is staged by the U Tools installer and
+    /// bound on the boot after that.
+    static let driverFamilies = ["viostor", "vioscsi", "viogpudo", "netkvm"]
 
     public let virtioWinISO: URL
+    public let toolsPayload: URL?
 
-    public init(virtioWinISO: URL) {
+    public init(virtioWinISO: URL, toolsPayload: URL? = nil) {
         self.virtioWinISO = virtioWinISO
+        self.toolsPayload = toolsPayload
     }
 
     public func build(for configuration: VMConfiguration, at destination: URL) throws {
@@ -74,6 +77,18 @@ public struct AnswerISOBuilder: Sendable {
 
         guard !copiedFamilies.isEmpty else {
             throw UPCoreError.io("virtio-win 中没有找到 ARM64 存储驱动，无法自动加载磁盘驱动。")
+        }
+
+        if let toolsPayload, fileManager.fileExists(atPath: toolsPayload.path) {
+            let destination = content.appendingPathComponent("utools", isDirectory: true)
+            do {
+                try fileManager.copyItem(at: toolsPayload, to: destination)
+                Log.guest.info("answer.iso 已内置 U Tools 安装载荷")
+            } catch {
+                throw UPCoreError.io("复制 U Tools 载荷失败：\(error.localizedDescription)")
+            }
+        } else {
+            Log.guest.warning("没有 U Tools 载荷，answer.iso 只包含 Windows Setup 应答文件")
         }
 
         let xml = AnswerTemplate.render(configuration: configuration, driverFamilies: copiedFamilies)

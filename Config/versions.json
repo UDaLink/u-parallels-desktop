@@ -11,6 +11,13 @@
       "sha256": "303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d",
       "url": "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win-0.1.302.iso"
     },
-    "winFsp": null
+    "winFsp": {
+      "version": "2.2.26323",
+      "file": "winfsp.msi",
+      "sha256": "36ce01f9eedbbe6842b7fb4bedc79d7d4f71983e8aceb6877b46a07b331c7e19",
+      "url": "https://github.com/winfsp/winfsp/releases/download/v2.2/winfsp-2.2.26323.msi",
+      "license": "GPLv3 with FLOSS exception",
+      "note": "随 U Tools 分发，仅以动态链接方式使用；ARM64 二进制为 winfsp-a64.dll。"
+    }
   }
 }
