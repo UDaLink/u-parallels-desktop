@@ -12,7 +12,7 @@ final class VMWindowController: NSWindowController, NSWindowDelegate {
 
     init(vmID: UUID, model: AppModel) {
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 1100, height: 760),
+            contentRect: NSRect(x: 0, y: 0, width: 1080, height: 675),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
@@ -22,7 +22,8 @@ final class VMWindowController: NSWindowController, NSWindowDelegate {
         window.contentView = NSHostingView(
             rootView: VMWindowView(vmID: vmID).environment(model)
         )
-        window.setFrameAutosaveName("VMWindow")
+        window.contentAspectRatio = NSSize(width: 16, height: 10)
+        window.setFrameAutosaveName("VMWindow-v2")
         window.center()
         super.init(window: window)
         window.delegate = self
