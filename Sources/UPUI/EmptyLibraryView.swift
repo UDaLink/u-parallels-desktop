@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import SwiftUI
-import UPCore
 
 /// Empty state shared by the main window and future onboarding surfaces.
 public struct EmptyLibraryView: View {
-    public init() {}
+    private let onCreate: () -> Void
+
+    public init(onCreate: @escaping () -> Void = {}) {
+        self.onCreate = onCreate
+    }
 
     public var body: some View {
         ContentUnavailableView {
@@ -13,9 +16,7 @@ public struct EmptyLibraryView: View {
         } description: {
             Text("用 Windows 11 安装镜像创建第一台虚拟机。")
         } actions: {
-            Button("新建虚拟机…") {}
-                .disabled(true)
-                .help("M1 起可用")
+            Button("新建虚拟机…", action: onCreate)
         }
     }
 }

@@ -15,9 +15,10 @@ struct UParallelsDesktopApp: App {
         .defaultSize(width: 1000, height: 660)
         .commands {
             CommandGroup(replacing: .newItem) {
-                Button("新建虚拟机…") {}
-                    .keyboardShortcut("n")
-                    .disabled(true)
+                Button("新建虚拟机…") {
+                    model.isWizardPresented = true
+                }
+                .keyboardShortcut("n")
             }
             CommandGroup(after: .appInfo) {
                 Button("重新载入虚拟机库") {

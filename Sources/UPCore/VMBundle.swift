@@ -29,6 +29,10 @@ public struct VMBundle: Sendable, Hashable {
     public var diskURL: URL { url.appendingPathComponent("disk.asif") }
     public var nvramURL: URL { url.appendingPathComponent("NVRAM.bin") }
     public var answerISOURL: URL { url.appendingPathComponent("answer.iso") }
+
+    /// Presence means the guest has the virtio-gpu driver installed. Until then
+    /// the VM boots on ramfb, which Windows Setup can drive without a driver.
+    public var gpuReadyURL: URL { url.appendingPathComponent("runtime/gpu-ready") }
     public var secretURL: URL { url.appendingPathComponent("guest-secret") }
     public var lockURL: URL { url.appendingPathComponent("runtime.lock") }
     public var logsURL: URL { url.appendingPathComponent("logs", isDirectory: true) }
@@ -131,10 +135,15 @@ public struct VMBundle: Sendable, Hashable {
     public struct Lock: Codable, Sendable, Equatable {
         public var pid: Int32
         public var startedAt: Date
+        /// PID of the QEMU process owned by this lock. It outlives the app when
+        /// the app is killed, so a stale app PID alone must not authorize a
+        /// second QEMU against the same disk.
+        public var qemuPID: Int32?
 
-        public init(pid: Int32, startedAt: Date = Date()) {
+        public init(pid: Int32, startedAt: Date = Date(), qemuPID: Int32? = nil) {
             self.pid = pid
             self.startedAt = startedAt
+            self.qemuPID = qemuPID
         }
     }
 
@@ -148,8 +157,13 @@ public struct VMBundle: Sendable, Hashable {
     /// is gone is replaced instead of blocking the user forever.
     @discardableResult
     public func acquireLock() throws -> Lock {
-        if let existing = try currentLock(), Self.isProcessAlive(existing.pid) {
-            throw UPCoreError.bundleInUse(pid: existing.pid)
+        if let existing = try currentLock() {
+            if Self.isProcessAlive(existing.pid) {
+                throw UPCoreError.bundleInUse(pid: existing.pid)
+            }
+            if let qemuPID = existing.qemuPID, Self.isProcessAlive(qemuPID) {
+                throw UPCoreError.bundleInUse(pid: qemuPID)
+            }
         }
         let lock = Lock(pid: getpid())
         do {
@@ -167,6 +181,29 @@ public struct VMBundle: Sendable, Hashable {
 
     public func releaseLock() {
         try? FileManager.default.removeItem(at: lockURL)
+    }
+
+    /// Records the QEMU child so a later launch can detect an orphaned VM even
+    /// after the owning app process has exited.
+    public func recordQEMUProcess(_ pid: Int32) {
+        guard var lock = try? currentLock(), lock.pid == getpid() else { return }
+        lock.qemuPID = pid
+        try? writeLock(lock)
+    }
+
+    public func clearQEMUProcess() {
+        guard var lock = try? currentLock(), lock.pid == getpid(), lock.qemuPID != nil else { return }
+        lock.qemuPID = nil
+        try? writeLock(lock)
+    }
+
+    private func writeLock(_ lock: Lock) throws {
+        let data = try JSONCoding.encoder.encode(lock)
+        try data.write(to: lockURL, options: .atomic)
+        try FileManager.default.setAttributes(
+            [.posixPermissions: 0o600],
+            ofItemAtPath: lockURL.path
+        )
     }
 
     static func isProcessAlive(_ pid: Int32) -> Bool {

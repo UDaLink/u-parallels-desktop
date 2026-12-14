@@ -8,25 +8,37 @@
 
 /* Begin PBXBuildFile section */
 		004F65B163397C97F367D9BC /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09D47D2D2FC48E8577E3B6A7 /* LibraryView.swift */; };
+		013D32699661DBFA36104B82 /* VNCView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C86ABF54172551ECC93B34A0 /* VNCView.swift */; };
 		2ACF9D67167F599CBFE4171E /* UPCore in Frameworks */ = {isa = PBXBuildFile; productRef = 19D7F3502F4F98A2F1E50BC8 /* UPCore */; };
 		3652F5CA1C10C94CA345404F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4AEB91F9B6120CF406F933E6 /* Assets.xcassets */; };
+		59AB73E630A4515698D11730 /* VMWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F5399A76F9216EA981644E /* VMWindowView.swift */; };
 		6AFAFF5335242E75D5BA27F2 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81CE7736E877389B4C2AF94 /* AppModel.swift */; };
 		885B5C66273B200B37D8940F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B99BE4B78B3E54E071ADA88 /* SettingsView.swift */; };
+		972463EAB9DE8988765DD55E /* NewVMWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FD54482E903F36647CCABE /* NewVMWizardView.swift */; };
+		C217A060B84BFC8ACF0FE381 /* VNCClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F706BD0A02E7CC6D780D75C1 /* VNCClient.swift */; };
 		CE54A494344F482FCBE70157 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487BBBE6991B487639CAD497 /* MenuBarView.swift */; };
 		EC0466FC7C7F7E4FA1A572F5 /* UParallelsDesktopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6118534CC92F7A2FBB48C70F /* UParallelsDesktopApp.swift */; };
 		F34B4C3FA8296EE9AE185DCF /* UPUI in Frameworks */ = {isa = PBXBuildFile; productRef = 620F695E759E2DD75865039D /* UPUI */; };
+		F38C751BFCBCAE0DD8689EA7 /* VMWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9396B98DB96DAA80C57BFB7 /* VMWindowController.swift */; };
+		FED658113C26B6C3BDD12A56 /* VMSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0F6B5E6940571862A808D3 /* VMSession.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		09D47D2D2FC48E8577E3B6A7 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		0B0F6B5E6940571862A808D3 /* VMSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMSession.swift; sourceTree = "<group>"; };
 		3B99BE4B78B3E54E071ADA88 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		487BBBE6991B487639CAD497 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		4AEB91F9B6120CF406F933E6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6118534CC92F7A2FBB48C70F /* UParallelsDesktopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UParallelsDesktopApp.swift; sourceTree = "<group>"; };
 		757DC13280C70CE05079D8FE /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		97D1AFBDD026EDEC6A885058 /* UParallelsDesktop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UParallelsDesktop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A9396B98DB96DAA80C57BFB7 /* VMWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMWindowController.swift; sourceTree = "<group>"; };
+		B8FD54482E903F36647CCABE /* NewVMWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewVMWizardView.swift; sourceTree = "<group>"; };
+		C86ABF54172551ECC93B34A0 /* VNCView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VNCView.swift; sourceTree = "<group>"; };
 		CF6FB0574BDDE362161BDE5A /* u-parallels-desktop */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "u-parallels-desktop"; path = ../..; sourceTree = SOURCE_ROOT; };
+		E7F5399A76F9216EA981644E /* VMWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMWindowView.swift; sourceTree = "<group>"; };
 		E81CE7736E877389B4C2AF94 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		F706BD0A02E7CC6D780D75C1 /* VNCClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VNCClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -46,6 +58,7 @@
 			isa = PBXGroup;
 			children = (
 				09D47D2D2FC48E8577E3B6A7 /* LibraryView.swift */,
+				B8FD54482E903F36647CCABE /* NewVMWizardView.swift */,
 			);
 			path = Library;
 			sourceTree = "<group>";
@@ -73,6 +86,7 @@
 				0E95B1FC0ED59A297E9F1F82 /* Library */,
 				ABFAC4FD7A3BBFAD273B248C /* MenuBar */,
 				470D1425D2BA304E85C4DB8C /* Settings */,
+				A7B10105DA7DFA7347082224 /* VM */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -100,6 +114,18 @@
 				6118534CC92F7A2FBB48C70F /* UParallelsDesktopApp.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		A7B10105DA7DFA7347082224 /* VM */ = {
+			isa = PBXGroup;
+			children = (
+				0B0F6B5E6940571862A808D3 /* VMSession.swift */,
+				A9396B98DB96DAA80C57BFB7 /* VMWindowController.swift */,
+				E7F5399A76F9216EA981644E /* VMWindowView.swift */,
+				F706BD0A02E7CC6D780D75C1 /* VNCClient.swift */,
+				C86ABF54172551ECC93B34A0 /* VNCView.swift */,
+			);
+			path = VM;
 			sourceTree = "<group>";
 		};
 		ABFAC4FD7A3BBFAD273B248C /* MenuBar */ = {
@@ -209,8 +235,14 @@
 				6AFAFF5335242E75D5BA27F2 /* AppModel.swift in Sources */,
 				004F65B163397C97F367D9BC /* LibraryView.swift in Sources */,
 				CE54A494344F482FCBE70157 /* MenuBarView.swift in Sources */,
+				972463EAB9DE8988765DD55E /* NewVMWizardView.swift in Sources */,
 				885B5C66273B200B37D8940F /* SettingsView.swift in Sources */,
 				EC0466FC7C7F7E4FA1A572F5 /* UParallelsDesktopApp.swift in Sources */,
+				FED658113C26B6C3BDD12A56 /* VMSession.swift in Sources */,
+				F38C751BFCBCAE0DD8689EA7 /* VMWindowController.swift in Sources */,
+				59AB73E630A4515698D11730 /* VMWindowView.swift in Sources */,
+				C217A060B84BFC8ACF0FE381 /* VNCClient.swift in Sources */,
+				013D32699661DBFA36104B82 /* VNCView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -14,7 +14,10 @@ let package = Package(
         .executable(name: "upd", targets: ["upd"]),
     ],
     targets: [
-        .target(name: "UPCore"),
+        .target(
+            name: "UPCore",
+            resources: [.copy("Resources")]
+        ),
         .target(name: "UPUI", dependencies: ["UPCore"]),
         .executableTarget(name: "upd", dependencies: ["UPCore"]),
         .testTarget(name: "UPCoreTests", dependencies: ["UPCore"]),

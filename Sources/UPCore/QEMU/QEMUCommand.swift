@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import Foundation
+
+/// Builds the QEMU command line for one VM. Device addresses are pinned so the
+/// pre-seeded UEFI boot entry (`PciRoot(0x0)/Pci(0x3,0x0)/USB(0x0,0x0)`) keeps
+/// pointing at the Windows installation ISO.
+enum QEMUCommand {
+    static func arguments(
+        configuration: VMConfiguration,
+        bundle: VMBundle,
+        environment: QEMUEnvironment,
+        runtimeDirectory: URL,
+        vncSocketURL: URL?
+    ) throws -> [String] {
+        guard let isoPath = configuration.install.isoPath else {
+            throw UPCoreError.invalidConfiguration("没有设置 Windows 安装镜像")
+        }
+        let isoURL = URL(fileURLWithPath: isoPath)
+        guard FileManager.default.fileExists(atPath: isoURL.path) else {
+            throw UPCoreError.invalidConfiguration("Windows 安装镜像不存在：\(isoPath)")
+        }
+
+        let diskURL = bundle.url.appendingPathComponent(configuration.storage.diskImage)
+        guard FileManager.default.fileExists(atPath: diskURL.path) else {
+            throw UPCoreError.invalidConfiguration("磁盘镜像不存在：\(configuration.storage.diskImage)")
+        }
+        let nvramURL = bundle.url.appendingPathComponent(configuration.boot.variableStore)
+        guard FileManager.default.fileExists(atPath: nvramURL.path) else {
+            throw UPCoreError.invalidConfiguration("NVRAM 不存在：\(configuration.boot.variableStore)")
+        }
+
+        let qmpURL = runtimeDirectory.appendingPathComponent("qmp.sock")
+        let serialURL = runtimeDirectory.appendingPathComponent("serial.log")
+        let memoryMegabytes = configuration.resources.memorySizeBytes / 1_048_576
+        let gpuReady = FileManager.default.fileExists(atPath: bundle.gpuReadyURL.path)
+
+        var arguments: [String] = [
+            "-machine", "virt,accel=hvf,highmem=on",
+            "-cpu", "host",
+            "-smp", "\(configuration.resources.cpuCount)",
+            "-m", "\(memoryMegabytes)M",
+            "-name", configuration.name,
+            "-rtc", "base=localtime,clock=host",
+            "-nic", "none",
+
+            "-drive", "if=pflash,format=raw,readonly=on,file=\(environment.firmwareURL.path)",
+            "-drive", "if=pflash,format=raw,file=\(nvramURL.path)",
+
+            "-drive",
+            "file=\(diskURL.path),if=none,id=disk0,format=raw,cache=writeback,discard=unmap",
+            "-device", "virtio-blk-pci,drive=disk0,addr=0x1",
+
+            "-drive", "file=\(isoURL.path),media=cdrom,readonly=on,if=none,id=cd0",
+            "-device", "qemu-xhci,id=xhci,addr=0x3",
+            "-device", "usb-storage,drive=cd0",
+
+            "-drive",
+            "file=\(bundle.answerISOURL.path),media=cdrom,readonly=on,if=none,id=ans0",
+            "-device", "usb-storage,drive=ans0",
+
+            "-device", "usb-kbd",
+            "-device", "usb-tablet",
+        ]
+        arguments += [
+            "-device", gpuReady ? "virtio-gpu-pci,addr=0x2" : "ramfb",
+        ]
+
+        var netArguments = ["user,id=net0"]
+        for forward in configuration.network.portForwards {
+            let protocolName = forward.transport.rawValue
+            netArguments.append(
+                "hostfwd=\(protocolName)::\(forward.hostPort)-:\(forward.guestPort)")
+        }
+        arguments += ["-netdev", netArguments.joined(separator: ",")]
+        arguments += ["-device", "virtio-net-pci,netdev=net0,addr=0x4"]
+
+        arguments += [
+            "-serial", "file:\(serialURL.path)",
+            "-qmp", "unix:\(qmpURL.path),server=on,wait=off",
+        ]
+
+        if let vncSocketURL {
+            arguments += [
+                "-display", "none",
+                "-vnc", "unix:\(vncSocketURL.path),share=force-shared",
+            ]
+        } else {
+            arguments += ["-display", "cocoa,show-cursor=on"]
+        }
+
+        if !configuration.audio.playback {
+            arguments += ["-audiodev", "none,id=audio0"]
+        }
+
+        return arguments
+    }
+}

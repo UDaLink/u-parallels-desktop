@@ -5,6 +5,7 @@
 /// without touching the UI or the CLI.
 public enum BackendKind: String, Codable, Sendable {
     case virtualizationFramework
+    case qemu
 }
 
 @MainActor
@@ -19,7 +20,7 @@ public protocol VirtualizationBackend: AnyObject {
     var state: VMState { get }
 
     func validate(_ configuration: VMConfiguration) throws
-    func start(configuration: VMConfiguration, delegate: any BackendDelegate) async throws
+    func start(configuration: VMConfiguration, bundle: VMBundle, delegate: any BackendDelegate) async throws
     func stop(force: Bool) async throws
     func pause() async throws
     func resume() async throws

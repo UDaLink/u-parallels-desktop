@@ -6,7 +6,11 @@
   },
   "guest": {
     "dotnet": "10.0",
-    "virtioWin": null,
+    "virtioWin": {
+      "version": "0.1.302",
+      "sha256": "303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d",
+      "url": "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win-0.1.302.iso"
+    },
     "winFsp": null
   }
 }
