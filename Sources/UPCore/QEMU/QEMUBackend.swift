@@ -63,6 +63,10 @@ public final class QEMUBackend: VirtualizationBackend {
         do {
             let vncURL = runtimeDirectory.appendingPathComponent("vnc.sock")
             try? FileManager.default.removeItem(at: vncURL)
+            try? FileManager.default.removeItem(
+                at: runtimeDirectory.appendingPathComponent("agent-ctl.sock"))
+            try? FileManager.default.removeItem(
+                at: runtimeDirectory.appendingPathComponent("agent-fs.sock"))
             self.vncSocketURL = vncURL
             let arguments = try QEMUCommand.arguments(
                 configuration: configuration,

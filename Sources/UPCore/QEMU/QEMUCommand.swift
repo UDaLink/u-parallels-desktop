@@ -75,6 +75,16 @@ enum QEMUCommand {
         arguments += ["-netdev", netArguments.joined(separator: ",")]
         arguments += ["-device", "virtio-net-pci,netdev=net0,addr=0x4"]
 
+        let agentControlSocketURL = runtimeDirectory.appendingPathComponent("agent-ctl.sock")
+        let agentDataSocketURL = runtimeDirectory.appendingPathComponent("agent-fs.sock")
+        arguments += [
+            "-chardev", "socket,id=agentctl,path=\(agentControlSocketURL.path),server=on,wait=off",
+            "-chardev", "socket,id=agentfs,path=\(agentDataSocketURL.path),server=on,wait=off",
+            "-device", "virtio-serial-pci,addr=0x5",
+            "-device", "virtserialport,chardev=agentctl,name=up.agent.ctl",
+            "-device", "virtserialport,chardev=agentfs,name=up.agent.fs",
+        ]
+
         arguments += [
             "-serial", "file:\(serialURL.path)",
             "-qmp", "unix:\(qmpURL.path),server=on,wait=off",
