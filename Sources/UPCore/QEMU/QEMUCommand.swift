@@ -62,6 +62,16 @@ enum QEMUCommand {
             "-device", "usb-kbd",
             "-device", "usb-tablet",
         ]
+        // The first-logon command in answer.iso scans optical drives for
+        // \utools\uinstall.cmd, so U Tools has to be visible as a CD-ROM.
+        if let toolsISO = ComponentStore().existingToolsISO() {
+            arguments += [
+                "-drive",
+                "file=\(toolsISO.path),media=cdrom,readonly=on,if=none,id=tools0",
+                "-device", "usb-storage,drive=tools0",
+            ]
+        }
+
         arguments += [
             "-device", gpuReady ? "virtio-gpu-pci,addr=0x2" : "ramfb",
         ]

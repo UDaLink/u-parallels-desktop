@@ -19,6 +19,10 @@ public struct ComponentStore: Sendable {
         rootURL.appendingPathComponent(Self.virtioWinFileName)
     }
 
+    /// U Tools installation medium, attached to every VM so the first-logon
+    /// command in `answer.iso` can find `\utools\uinstall.cmd`.
+    public static let toolsISOFileName = "utools.iso"
+
     /// Directory that holds `app/`, `winfsp.msi` and the installer scripts.
     /// Produced by `scripts/build-tools-payload.sh`.
     public var toolsPayloadURL: URL {
@@ -36,6 +40,22 @@ public struct ComponentStore: Sendable {
         candidates.append(
             URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
                 .appendingPathComponent("build/utools-payload")
+        )
+
+        return candidates.first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
+    /// Returns the first existing U Tools ISO. Order matches the payload lookup:
+    /// override, Application Support, local build cache.
+    public func existingToolsISO() -> URL? {
+        var candidates: [URL] = []
+        if let override = ProcessInfo.processInfo.environment["UP_TOOLS_ISO"], !override.isEmpty {
+            candidates.append(URL(fileURLWithPath: override))
+        }
+        candidates.append(rootURL.appendingPathComponent(Self.toolsISOFileName))
+        candidates.append(
+            URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+                .appendingPathComponent("build/\(Self.toolsISOFileName)")
         )
 
         return candidates.first { FileManager.default.fileExists(atPath: $0.path) }
