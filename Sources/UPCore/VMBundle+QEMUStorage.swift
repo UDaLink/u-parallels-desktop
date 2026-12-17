@@ -24,9 +24,10 @@ extension VMBundle {
         }
     }
 
-    /// Expands the pinned NVRAM template. The template contains one UEFI boot
-    /// entry pointing at the Windows installation ISO; without it Apple's EDK2
-    /// build falls back to the UEFI shell instead of starting Setup.
+    /// Expands the pinned NVRAM template. The template's first boot entry
+    /// ("Windows Setup") points at the NVMe install source disk; without it
+    /// Apple's EDK2 build falls back to the UEFI shell instead of starting
+    /// Setup.
     public func installNVRAMTemplate(from templateURL: URL, at nvramURL: URL) throws {
         guard !FileManager.default.fileExists(atPath: nvramURL.path) else { return }
         guard FileManager.default.createFile(atPath: nvramURL.path, contents: nil) else {

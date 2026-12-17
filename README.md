@@ -19,7 +19,7 @@
 
 - Apple Silicon（M1 及以上），macOS 26 或更高
 - 构建：Xcode 27、Swift 6.4、[XcodeGen](https://github.com/yonaskolb/XcodeGen)（仅重新生成工程时需要）
-- 运行时：`qemu-system-aarch64` 与 EDK2 aarch64 固件（`brew install qemu`）
+- 运行时：`qemu-system-aarch64` 与 EDK2 aarch64 固件（`brew install qemu`）；首次创建虚拟机要生成 NVMe 安装源盘，需要 `wimlib` 与 `mtools`（`brew install wimlib mtools`）
 - 客人系统：Windows 11 ARM64 安装镜像（自备许可证）
 - 可选：.NET 10 SDK（构建 U Tools 时需要）
 

@@ -46,9 +46,10 @@ enum AnswerTemplate {
                             <Path>reg add HKLM\\SYSTEM\\Setup\\LabConfig /v BypassStorageCheck /t REG_DWORD /d 1 /f</Path>
                         </RunSynchronousCommand>
                     </RunSynchronous>
+                    <!-- 安装源盘（NVMe）是磁盘 0，virtio-blk 目标盘是磁盘 1。 -->
                     <DiskConfiguration>
                         <Disk wcm:action="add">
-                            <DiskID>0</DiskID>
+                            <DiskID>1</DiskID>
                             <WillWipeDisk>true</WillWipeDisk>
                             <CreatePartitions>
                                 <CreatePartition wcm:action="add">
@@ -91,7 +92,7 @@ enum AnswerTemplate {
                     <ImageInstall>
                         <OSImage>
                             <InstallTo>
-                                <DiskID>0</DiskID>
+                                <DiskID>1</DiskID>
                                 <PartitionID>3</PartitionID>
                             </InstallTo>
                             <WillShowUI>OnError</WillShowUI>
@@ -120,6 +121,12 @@ enum AnswerTemplate {
                 </component>
             </settings>
             <settings pass="oobeSystem">
+                <component name="Microsoft-Windows-International-Core" processorArchitecture="arm64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <InputLocale>0804:00000804</InputLocale>
+                    <SystemLocale>zh-CN</SystemLocale>
+                    <UILanguage>zh-CN</UILanguage>
+                    <UserLocale>zh-CN</UserLocale>
+                </component>
                 <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="arm64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <OOBE>
                         <HideEULAPage>true</HideEULAPage>

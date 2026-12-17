@@ -198,6 +198,7 @@ final class VMSession {
 
     private func applyToolsStatus(_ status: GuestToolsStatus) {
         toolsStatus = status
+        markInstallCompleted()
 
         // The installer stages the virtio-gpu driver but the device itself only
         // appears on the next boot, so arm the switch as soon as the driver is
@@ -220,6 +221,18 @@ final class VMSession {
             configuration = updated
         }
         Log.guest.info("客人已具备 virtio-gpu，下次启动切换到 virtio-gpu")
+    }
+
+    /// U Tools 只在 Windows 首次登录时装好并连回控制通道，收到它的状态即认为
+    /// 安装完成：此后启动不再挂载安装源盘与应答光盘。
+    private func markInstallCompleted() {
+        guard !configuration.install.completed else { return }
+        var updated = configuration
+        updated.install.completed = true
+        if (try? bundle.save(updated)) != nil {
+            configuration = updated
+            Log.guest.info("Windows 安装完成，后续启动不再挂载安装介质")
+        }
     }
 
     // MARK: - Clipboard

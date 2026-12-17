@@ -16,6 +16,7 @@
 - v1 不做自动更新，不引入 Sparkle。
 - 客人侧只允许 WinFsp 与 virtio-win，版本钉死并写入 `NOTICE`。
 - 新增任何第三方依赖必须先写 ADR，说明替代方案、许可证与维护成本，经维护者同意。
+- （2026-12-17 修订，见 [0019](0019-install-performance-nvme-media.md)）宿主预处理安装源盘允许调用 Homebrew 的 `wimlib` 与 `mtools`：只在生成缓存时调用，不随应用分发，也不进入已装虚拟机的启动路径；缺失时提示 `brew install wimlib mtools`。
 
 ## 备选
 

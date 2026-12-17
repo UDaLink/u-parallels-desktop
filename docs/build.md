@@ -9,12 +9,14 @@
 | Swift | 6.4 | 命令行构建 |
 | XcodeGen | 2.4+ | 由 `project.yml` 生成工程 |
 | QEMU | 11.x | `qemu-system-aarch64` 与 EDK2 aarch64 固件 |
+| wimlib | 1.14+ | 拆分 `install.wim` 为 `install.swm`（生成安装源盘，仅创建时用） |
+| mtools | 4.x | 免挂载写入 FAT32 安装源盘（仅创建时用） |
 | .NET SDK | 10 | 构建 U Tools（可选） |
 
 安装 XcodeGen 与 QEMU：
 
 ```bash
-brew install xcodegen qemu
+brew install xcodegen qemu wimlib mtools
 ```
 
 ## 2. 构建宿主
@@ -84,6 +86,7 @@ dotnet build Guest/UTools/UTools.slnx -c Release
 | 内容 | 位置 |
 |---|---|
 | 虚拟机库 | `~/Virtual Machines/*.upvm` |
+| 安装源盘缓存 | `~/Library/Application Support/U Parallels Desktop/install-media/`（12 GiB 稀疏，首次创建自动生成，可删） |
 | 应用支持 | `~/Library/Application Support/U Parallels Desktop/` |
 | 共享目录（默认） | `~/U Parallels Shared` |
 | 控制通道 | 回环 TCP `127.0.0.1:55101`（控制）/`55102`（共享盘） |
@@ -113,6 +116,9 @@ dotnet build Guest/UTools/UTools.slnx -c Release
 ```bash
 codesign --verify --deep --strict "build/app/U Parallels Desktop.app"
 ```
+
+**创建向导或 `upd create` 报找不到 wimlib / mtools**
+首次创建虚拟机要生成 NVMe 安装源盘，需要这两个 Homebrew 工具：`brew install wimlib mtools`。缓存生成一次后跨虚拟机复用。
 
 **虚拟机启动报找不到 QEMU**
 确认 `qemu-system-aarch64` 在 `PATH` 中，或安装到 `/opt/homebrew/bin`。应用会读取 `Config/versions.json` 里记录的最低版本。

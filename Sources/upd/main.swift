@@ -51,6 +51,10 @@ private func usage() -> String {
       --json             以 JSON 输出
       --version          显示版本
       --help             显示本帮助
+
+    说明：
+      首次用某个 ISO 创建虚拟机会生成安装源盘缓存（跨虚拟机复用），
+      需要宿主装有 wimlib 与 mtools：brew install wimlib mtools。
     """
 }
 

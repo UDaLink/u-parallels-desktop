@@ -36,6 +36,7 @@
 | `UPCore.VMLibrary` | 枚举、创建、按名查找 | 不持有运行中的虚拟机 |
 | `UPCore.VirtualizationBackend` | 后端协议与状态机 | 不出现平台细节 |
 | `UPCore.QEMU` | 组装 QEMU 命令行、进程生命周期、VNC 端口 | 不解析配置文件 |
+| `UPCore.Install` | 应答文件与 `answer.iso`、NVMe 安装源盘缓存（`InstallMediaCache`） | 不启动虚拟机 |
 | `UPCore.Agent` | TCP 控制通道、共享盘请求服务、剪贴板桥 | 不直接读 NSPasteboard |
 | `UPCore.Disk` | ASIF/raw 磁盘创建与稀疏回收 | 不管理目录结构 |
 | `UPUI` | 画面、空状态、可复用控件 | 不持有 VM 状态 |
@@ -68,7 +69,7 @@ stopped ────────► starting ───────────�
 
 1. `upd` 或 GUI 读取 `config.json`，`validate()` 通过后取得 `runtime.lock`。
 2. `QEMUCommand` 按配置组装：EDK2 aarch64 固件 + 每台虚拟机自己的 NVRAM、ASIF 磁盘（`-drive if=none,id=disk0` + `virtio-blk-pci`）、virtio 网卡（`-nic user`，仅 NAT）、virtio-gpu + ramfb、virtio 声卡、`virtio-9p` 共享目录、`virtio-serial` 已废弃，通道改走 TCP。
-3. 如需安装，额外挂载原版 ISO 与 `answer.iso` 两个光驱，`bootindex` 指向安装盘。
+3. 安装期（`install.completed == false`）：`InstallMediaCache` 生成或复用 NVMe 安装源盘，`QEMUCommand` 挂 `nvme`（`addr=0x5`）与 `answer.iso`、U Tools 光盘；固件按 NVRAM 模板里的 "Windows Setup" 启动项直接进入 WinPE。原版 ISO 只在生成缓存时读取。安装完成后（首次登录 U Tools 连回控制通道，写入 `install.completed`）不再挂这些安装介质。
 4. QEMU 暴露 VNC（仅 `127.0.0.1`，随机端口），`VMSession` 读取端口后用 `VNCView` 显示。
 5. 客人内 U Tools Agent 连上 `10.0.2.2:55101`（控制）与 `55102`（共享盘数据），发出 `Hello`；宿主收到即认为 `running`。
 6. 停止时先请求客人正常关机，超时后结束进程；无论成败都释放锁、清理 VNC 端口转发。

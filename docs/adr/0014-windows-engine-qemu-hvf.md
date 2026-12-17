@@ -12,8 +12,8 @@ ADR-0013 的实测表明 stock VZ 无法稳定引导 Windows 11 ARM64。维护�
 ## 决定
 
 1. **CPU 与内存**：`-machine virt,accel=hvf,highmem=on -cpu host`，客人直接跑在 Apple hypervisor 上。
-2. **固件**：EDK2 aarch64 code + 每虚拟机 64 MB NVRAM。EDK2 不会自动从 CD 启动，创建时用 `bcfg` 写入 Windows Setup 与 Windows Boot Manager 两个启动项。
-3. **磁盘与安装**：virtio-blk + 稀疏 `disk.raw`；原版 Windows ISO 与自动生成的 `answer.iso` 各占一个 USB 光驱。安装靠 autounattend 绕过 TPM 检查，不提供虚拟 TPM。
+2. **固件**：EDK2 aarch64 code + 每虚拟机 64 MB NVRAM。NVRAM 模板预置第一启动项 "Windows Setup"，指向 NVMe 安装源盘上的 `\EFI\BOOT\BOOTAA64.EFI`（2026-12-17 修订，见 [0019](0019-install-performance-nvme-media.md)；原方案是用 `bcfg` 写光驱启动项）。
+3. **磁盘与安装**：virtio-blk + 稀疏 `disk.raw`；原版 Windows ISO 预处理成 12 GiB 的 NVMe 安装源盘（`install.swm` 分卷），安装期与自动生成的 `answer.iso`、U Tools 光盘一起挂载（2026-12-17 修订，见 [0019](0019-install-performance-nvme-media.md)）。安装靠 autounattend 绕过 TPM 检查，不提供虚拟 TPM。
 4. **显示**：安装期用 `ramfb`；U Tools 安装 viogpudo 后写 `runtime/gpu-ready`，后续启动改用 `virtio-gpu-pci`，当前验证分辨率 1280×800。
 5. **画面与输入**：QEMU 只开 VNC（Unix socket），应用内嵌自研 RFB 3.8 客户端渲染。键盘按物理键码映射为 keysym，窗口级事件监视器保证 SwiftUI 不会吞掉按键；Command 快捷键保留给宿主。
 6. **网络**：仅 QEMU user-mode NAT，不做桥接。

@@ -25,11 +25,12 @@ public final class QEMUBackend: VirtualizationBackend {
     public func validate(_ configuration: VMConfiguration) throws {
         try configuration.validate()
         _ = try QEMUEnvironment.detect()
+        guard !configuration.install.completed else { return }
         guard let isoPath = configuration.install.isoPath else {
             throw UPCoreError.invalidConfiguration("没有设置 Windows 安装镜像")
         }
-        guard FileManager.default.fileExists(atPath: isoPath) else {
-            throw UPCoreError.invalidConfiguration("Windows 安装镜像不存在：\(isoPath)")
+        guard InstallMediaCache().existingMedia(forISOAt: URL(fileURLWithPath: isoPath)) != nil else {
+            throw UPCoreError.invalidConfiguration("安装源盘尚未生成：请重新创建虚拟机。")
         }
     }
 
@@ -96,7 +97,6 @@ public final class QEMUBackend: VirtualizationBackend {
             await connectQMP(at: qmpURL)
             if state == .starting {
                 transition(to: .running)
-                sendBootKeys()
             }
             watchProcess()
         } catch {
@@ -208,19 +208,6 @@ public final class QEMUBackend: VirtualizationBackend {
             try? await Task.sleep(for: .milliseconds(100))
         }
         failWithLog("QMP 在 10 秒内没有就绪。")
-    }
-
-    private func sendBootKeys() {
-        guard let qmp else { return }
-        Task.detached {
-            // Windows installation media waits for a key in its El Torito boot
-            // loader. Send a few spaces so the first boot always enters Setup,
-            // even on a slow firmware start.
-            for _ in 0..<18 {
-                try? qmp.sendKey("spc")
-                try? await Task.sleep(for: .milliseconds(700))
-            }
-        }
     }
 
     private func watchProcess() {

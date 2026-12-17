@@ -12,10 +12,19 @@ public enum Shell {
         public let stderr: String
     }
 
-    public static func run(_ executable: String, _ arguments: [String]) throws -> Result {
+    public static func run(
+        _ executable: String,
+        _ arguments: [String],
+        environment: [String: String]? = nil
+    ) throws -> Result {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: executable)
         process.arguments = arguments
+        if let environment {
+            var merged = ProcessInfo.processInfo.environment
+            merged.merge(environment) { _, new in new }
+            process.environment = merged
+        }
 
         let outPipe = Pipe()
         let errPipe = Pipe()
@@ -42,9 +51,10 @@ public enum Shell {
     public static func runChecked(
         _ executable: String,
         _ arguments: [String],
-        context: String
+        context: String,
+        environment: [String: String]? = nil
     ) throws -> Result {
-        let result = try run(executable, arguments)
+        let result = try run(executable, arguments, environment: environment)
         guard result.status == 0 else {
             let detail = result.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
             throw UPCoreError.io("\(context)失败（\(result.status)）：\(detail)")

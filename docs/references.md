@@ -23,6 +23,11 @@
 - [virtio-fs Windows HowTo](https://virtio-fs.gitlab.io/howto-windows.html)：WinFsp 与 virtiofs 服务安装。
 - [WinFsp](https://github.com/winfsp/winfsp)：Windows 文件系统代理。
 
+## 安装介质工具
+
+- [wimlib](https://wimlib.net/)：WIM 读取、拆分（`wimlib-imagex split`）与导出，生成 `install.swm` 分卷。
+- [mtools](https://www.gnu.org/software/mtools/)：不挂载直接读写 FAT 卷，把安装文件写进 `install-media.raw`。
+
 ## 文章与案例
 
 - [Running Windows 11 with macOS Virtualization.framework](https://mustafaakin.dev/blog/windows-on-tart/)：VZ 上 Windows 的驱动、TPM 与共享目录实践。

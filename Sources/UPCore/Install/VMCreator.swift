@@ -45,7 +45,7 @@ public struct VMCreator {
     @MainActor
     public func create(
         _ request: VMCreateRequest,
-        progress: (String) -> Void = { _ in }
+        progress: @escaping @MainActor (String) -> Void = { _ in }
     ) async throws -> VMBundle {
         progress("检查安装镜像…")
         let isoURL = URL(fileURLWithPath: request.isoPath)
@@ -119,6 +119,17 @@ public struct VMCreator {
             try await Task.detached(priority: .userInitiated) {
                 try AnswerISOBuilder(virtioWinISO: virtioWinISO, toolsPayload: toolsPayload)
                     .build(for: configuration, at: answerISOURL)
+            }.value
+
+            // 安装源盘只生成一次，缓存在应用支持目录里供所有虚拟机复用。
+            let mediaCache = InstallMediaCache()
+            let report: @Sendable (String) -> Void = { message in
+                Task { @MainActor in
+                    progress(message)
+                }
+            }
+            try await Task.detached(priority: .userInitiated) {
+                _ = try mediaCache.ensureMedia(forISOAt: isoURL, progress: report)
             }.value
 
             progress("完成")

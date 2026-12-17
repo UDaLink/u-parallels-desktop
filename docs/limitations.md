@@ -14,6 +14,7 @@
 - **没有 TPM 2.0**：v1 不提供虚拟 TPM，安装靠应答文件绕过检查。后果是 Windows 可能提示"不满足系统要求"，部分依赖 TPM 的功能（如 BitLocker、部分大版本升级）不可用或受限。
 - **Secure Boot 未启用**：与 TPM 同理，靠应答文件绕过；依赖安全启动的反作弊或企业策略可能拒绝运行。
 - **Windows 许可证由用户自备**：项目不分发微软软件，也不提供激活。
+- **安装源盘缓存占空间**：首次创建虚拟机时在 `~/Library/Application Support/U Parallels Desktop/install-media/` 生成 12 GiB 稀疏的 NVMe 安装源盘（实际占用约 8 GB）；可安全删除，下次创建自动重建。
 
 ## 网络
 

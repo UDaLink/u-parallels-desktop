@@ -26,6 +26,11 @@ public enum AppPaths {
         applicationSupportURL.appendingPathComponent("control.sock")
     }
 
+    /// 安装源盘缓存（见 `InstallMediaCache`），可跨虚拟机复用。
+    public static var installMediaCacheURL: URL {
+        applicationSupportURL.appendingPathComponent("install-media", isDirectory: true)
+    }
+
     public static var settingsURL: URL {
         applicationSupportURL.appendingPathComponent("settings.json")
     }

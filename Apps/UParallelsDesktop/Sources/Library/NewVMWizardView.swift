@@ -36,7 +36,7 @@ struct NewVMWizardView: View {
                             Button("选择…") { chooseISO() }
                         }
                     }
-                    Text("使用原版 ISO，安装程序由应用生成的应答光盘自动驱动。")
+                    Text("使用原版 ISO，应用会自动生成高速安装源盘与应答光盘，安装全程无需手动操作。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
