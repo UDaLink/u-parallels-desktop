@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Boots an existing bundle with QEMU for manual testing. Not part of the app.
 set -euo pipefail
-BUNDLE="${1:?用法: test-qemu.sh <bundle.upvm> [额外 ISO]}"
+BUNDLE="${1:?用法: UPD_ISO=<Windows ISO 路径> test-qemu.sh <bundle.upvm> [额外 ISO]}"
+ISO="${UPD_ISO:?用法: UPD_ISO=<Windows ISO 路径> test-qemu.sh <bundle.upvm> [额外 ISO]}"
 EXTRA="${2:-}"
 RT="$BUNDLE/runtime"
 mkdir -p "$RT"
@@ -14,7 +15,7 @@ ARGS=(
   -drive if=pflash,format=raw,file="$BUNDLE/NVRAM.fd"
   -drive file="$BUNDLE/disk.raw",if=none,id=disk0,format=raw,cache=writeback,discard=unmap
   -device virtio-blk-pci,drive=disk0,addr=0x1
-  -drive file=/Users/example/Windows/Windows11_Client_arm64_zh-cn_26300_9457.iso,media=cdrom,readonly=on,if=none,id=cd0
+  -drive file="$ISO",media=cdrom,readonly=on,if=none,id=cd0
   -device qemu-xhci,id=xhci,addr=0x3 -device usb-storage,drive=cd0
   -drive file="$BUNDLE/answer.iso",media=cdrom,readonly=on,if=none,id=ans0
   -device usb-storage,drive=ans0
